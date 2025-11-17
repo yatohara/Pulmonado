@@ -3,5 +3,5 @@
 #pragma once
 
 
-#define SERVO_PIN 4
+#define SERVO_PIN 32
 #define SERIAL_RATE 115200

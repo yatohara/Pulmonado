@@ -4,22 +4,13 @@ Servo meuServo; // Cria o objeto Servo
 
 void setup() {
     meuServo.attach(SERVO_PIN); // Associa o servo ao pino escolhido
-    meuServo.write(0); // Posição inicial
 }
 
 void loop() {
-    // Gira de 0 a 90 graus
-    for (int pos = 0; pos <= 200; pos++) {
-        meuServo.write(pos);
-        delay(15);
-    }
-    delay(1000);
-
-	    // Gira de 90 a 0 graus
-    for (int pos = 180; pos >= 0; pos--) {
-        meuServo.write(pos);
-        delay(15);
-    }
-    delay(1000);
+    meuServo.write(0); // Define a posição do servo para 0 graus
+    delay(2000);
+    
+    meuServo.write(180); // Define a posição do servo para 90 graus
+    delay(2000);
 
 }
