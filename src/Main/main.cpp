@@ -6,6 +6,7 @@ int globalPatientID = 0;
 // ---------------- STATE VARIABLES ----------------
 bool is_collecting = false; // Flag to control the collection state
 
+
 // ---------------- SERVO ----------------
 Servo myServo;
 
@@ -77,8 +78,7 @@ void loop()
 
         if (status == "TRIGGER_PENDENTE" && examID != 0) {
             // ** ACTIVE SESSION COMMAND RECEIVED **
-
-
+            
             Serial.println("Initiate Exam command received! Exam ID: " + String(examID));
             runTest(examID, load, globalPatientID, &is_collecting, myServo); // <-- START BLOCKING COLLECTION
             

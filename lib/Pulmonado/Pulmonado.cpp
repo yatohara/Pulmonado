@@ -11,7 +11,7 @@ void setServoPosition(Servo &servo, int position) {
 
     angled_position = -1.742*position + 178; // Linear mapping from load to servo angle
     servo.write(angled_position);
-    delay(300); // Aguarda o servo alcançar a posição
+    delay(300); // Wait for servo to reach position
 }
 
 
@@ -78,7 +78,7 @@ void runTest(int currentExamID, float currentLoad, int patientID, bool *is_colle
     setServoPosition(servo, (int)currentLoad); // Move servo to load position
     if (WiFi.status() == WL_CONNECTED) {
         HTTPClient http;
-        // Chama o endpoint para mudar o status para INICIAR
+        // CALL TO SIGNAL START OF EXAM
         String url = "http://" + String(FLASK_HOST) + ":" + String(FLASK_PORT) + 
                      "/api/set_status/" + String(patientID) + "/INICIAR";
         
@@ -122,10 +122,6 @@ void runTest(int currentExamID, float currentLoad, int patientID, bool *is_colle
     setServoPosition(servo, 0); // Reset servo position
     finalizeSession(patientID);
     
-    // **********************************************
-    // HARDWARE DEACTIVATION LOGIC HERE
-    // **********************************************
-    
     *is_collecting = false; 
     Serial.println("--- EXAM CONCLUDED. ---");
 }
@@ -140,12 +136,12 @@ int fetchPatientID() {
     
     if (httpCode == HTTP_CODE_OK) {
         String payload = http.getString();
-        DynamicJsonDocument sync_doc(128); // Buffer pequeno
+        DynamicJsonDocument sync_doc(128);
         deserializeJson(sync_doc, payload);
         int fetchedID = sync_doc["patient_id"].as<int>();
         http.end();
         return fetchedID;
     }
     http.end();
-    return 0; // Retorna 0 em caso de falha
+    return 0; 
 }
